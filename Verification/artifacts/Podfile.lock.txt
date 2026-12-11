@@ -1,0 +1,20 @@
+PODS:
+  - AliyunOSSiOS (2.10.22)
+  - CryptoSwift (1.8.4)
+
+DEPENDENCIES:
+  - AliyunOSSiOS (~> 2.10.19)
+  - CryptoSwift (~> 1.8.4)
+
+SPEC REPOS:
+  trunk:
+    - AliyunOSSiOS
+    - CryptoSwift
+
+SPEC CHECKSUMS:
+  AliyunOSSiOS: b46648fd78909a567e3743fe94183748a407b175
+  CryptoSwift: e64e11850ede528a02a0f3e768cec8e9d92ecb90
+
+PODFILE CHECKSUM: f4b7de049a09197d1505944a39f06fdc436f9962
+
+COCOAPODS: 1.17.0

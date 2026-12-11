@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AI_BID</key>
+	<string>6844866257</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh-Hans</string>
+	<key>CFBundleDisplayName</key>
+	<string>尺界</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>zh-Hans</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>NSCameraUsageDescription</key>
+	<string>用于拍摄发票照片、业务 Logo 与签名。</string>
+	<key>NSContactsUsageDescription</key>
+	<string>用于从通讯录导入客户姓名、电话与邮箱，数据仅保存在本机。</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>用于 AI 助理的语音输入与实时转写。</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>用于将发票 PDF 与备份文件保存到相册或文件。</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>用于从相册选择发票照片、票据与业务 Logo。</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>用于把语音转换成提醒或发票说明文字。</string>
+	<key>OSS_BUCKET</key>
+	<string></string>
+	<key>OSS_ENDPOINT</key>
+	<string></string>
+	<key>OSS_STS_CHECK_KEY</key>
+	<string></string>
+	<key>SUPPORT_EMAIL</key>
+	<string>support@dailymaster.net</string>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchScreenBackground</string>
+	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UIUserInterfaceStyle</key>
+	<string>Light</string>
+</dict>
+</plist>

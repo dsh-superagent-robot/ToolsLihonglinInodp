@@ -1,0 +1,9 @@
+{
+  "aiCharacters" : 95,
+  "aiPreview" : "尊敬的诊断客户，您在我司的诊断业务发票编号为INV9999，金额US$100.0",
+  "aiStatus" : "success",
+  "elapsedSeconds" : "4.05",
+  "ratesError" : "未能完成操作。（NSURLErrorDomain错误-1011。）",
+  "ratesStatus" : "failure",
+  "startedAt" : "2026-12-11T15:59:44Z"
+}

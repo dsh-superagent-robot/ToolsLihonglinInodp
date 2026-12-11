@@ -1,0 +1,4 @@
+时间：2026-12-11T23:58:04+08:00
+请求：POST http://47.237.145.124:8097/aliyun/security/token
+说明：未提供项目 STS checkKey，仅探测端点，无凭据。
+{"code":7,"data":{},"msg":"签名异常"}

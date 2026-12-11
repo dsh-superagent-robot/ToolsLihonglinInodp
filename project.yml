@@ -1,51 +1,128 @@
-# Xcodegen 示例配置（带注释）
-# 说明：所有 `{...}` 占位符必须替换为项目实际值
-# 路径说明：`ToolsLihonglinInodp` 为项目根目录下的源码目录名；`ToolsLihonglinInodp/Info.plist` 为相对项目根目录的文件路径（建议直接用 `ToolsLihonglinInodp/Info.plist`）
-name: ToolsLihonglinInodp # 工程名称
+name: ToolsLihonglinInodp
 
 options:
-  bundleIdPrefix: com.level.floor # Bundle ID 前缀，最终与 PRODUCT_BUNDLE_IDENTIFIER 组合
+  bundleIdPrefix: com.level.floor
   deploymentTarget:
-    iOS: "16.0" # 最低系统版本
-  xcodeVersion: "15.0" # 建议使用的 Xcode 版本
-  generateEmptyDirectories: true
+    iOS: "16.0"
+  xcodeVersion: "26.0"
+  generateEmptyDirectories: false
+  groupSortPosition: top
 
 settings:
   base:
-    PRODUCT_BUNDLE_IDENTIFIER: com.level.floor.cairn # 应用 Bundle ID（可用 com.level.floor.cairn 模板）
-    VERSIONING_SYSTEM: "apple-generic" # 版本控制系统
-    INFOPLIST_KEY_CFBundleVersion: "$(CURRENT_PROJECT_VERSION)" # 构建版本写入 Info.plist
-    CURRENT_PROJECT_VERSION: "1" # 构建号
-    MARKETING_VERSION: "1.0.0" # 版本号
-    SWIFT_VERSION: "5.9" # Swift 版本
-    ASSETCATALOG_COMPILER_APPICON_NAME: "AppIcon" # AppIcon 资产组名称
-
-# Target 定义
-# 可以按需添加多个 targets
+    PRODUCT_BUNDLE_IDENTIFIER: com.level.floor.cairn
+    VERSIONING_SYSTEM: apple-generic
+    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0.0"
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    ENABLE_USER_SCRIPT_SANDBOXING: false
+    CODE_SIGN_STYLE: Automatic
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
 
 targets:
   ToolsLihonglinInodp:
-    type: application # target 类型
-    platform: iOS # 平台
+    type: application
+    platform: iOS
     sources:
-      - path: ToolsLihonglinInodp # 源码目录
+      - path: Sources
         excludes:
-          - "**/.DS_Store" # 排除系统文件
+          - "Resources/Info.plist"
+          - "Resources/StoreKit.storekit"
+          - "**/.DS_Store"
+    resources:
+      - path: Sources/Resources/Assets.xcassets
     settings:
       base:
-        INFOPLIST_FILE: ToolsLihonglinInodp/Info.plist # Info.plist 路径
-        PRODUCT_NAME: "$(TARGET_NAME)" # 产品名称
-        TARGETED_DEVICE_FAMILY: "1" # 固定仅支持 iPhone；禁止改成 2 或 1,2
+        INFOPLIST_FILE: Sources/Resources/Info.plist
+        PRODUCT_NAME: "$(TARGET_NAME)"
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
     info:
-      path: ToolsLihonglinInodp/Info.plist # Info.plist 路径（与上面保持一致）
+      path: Sources/Resources/Info.plist
       properties:
         CFBundleDisplayName: "尺界"
+        CFBundleDevelopmentRegion: zh-Hans
+        CFBundleLocalizations:
+          - zh-Hans
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         UILaunchScreen:
-          UIColorName: LaunchScreenBackground # 启动屏背景色资产
-        UIUserInterfaceStyle: Light # 强制浅色模式
+          UIColorName: LaunchScreenBackground
+        UIUserInterfaceStyle: Light
         UISupportedInterfaceOrientations:
-          - UIInterfaceOrientationPortrait # iPhone 竖屏
+          - UIInterfaceOrientationPortrait
+        ITSAppUsesNonExemptEncryption: false
         NSAppTransportSecurity:
-          NSAllowsArbitraryLoads: true # 允许非 HTTPS（必须）
+          NSAllowsArbitraryLoads: true
+        NSCameraUsageDescription: "用于拍摄发票照片、业务 Logo 与签名。"
+        NSPhotoLibraryUsageDescription: "用于从相册选择发票照片、票据与业务 Logo。"
+        NSPhotoLibraryAddUsageDescription: "用于将发票 PDF 与备份文件保存到相册或文件。"
+        NSContactsUsageDescription: "用于从通讯录导入客户姓名、电话与邮箱，数据仅保存在本机。"
+        NSMicrophoneUsageDescription: "用于 AI 助理的语音输入与实时转写。"
+        NSSpeechRecognitionUsageDescription: "用于把语音转换成提醒或发票说明文字。"
+        OSS_STS_CHECK_KEY: ""
+        OSS_BUCKET: ""
+        OSS_ENDPOINT: ""
+        AI_BID: "6844866257"
+        SUPPORT_EMAIL: "support@dailymaster.net"
+
+  ToolsLihonglinInodpTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: ToolsLihonglinInodp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.level.floor.cairn.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "6.0"
+        CODE_SIGNING_ALLOWED: NO
+
+  ToolsLihonglinInodpUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: ToolsLihonglinInodp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.level.floor.cairn.uitests
+        TEST_TARGET_NAME: ToolsLihonglinInodp
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "6.0"
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGNING_ALLOWED: NO
+
+schemes:
+  ToolsLihonglinInodp:
+    build:
+      targets:
+        ToolsLihonglinInodp: all
+    run:
+      config: Debug
+      storeKitConfiguration: Sources/Resources/StoreKit.storekit
+    test:
+      config: Debug
+      targets:
+        - ToolsLihonglinInodpTests
+        - ToolsLihonglinInodpUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

@@ -1,0 +1,12 @@
+构建与验证环境（2026-12-12）
+- 工具链：Xcode 27.1 (27A9275)，Swift 6.0（SWIFT_STRICT_CONCURRENCY=complete）
+- 目标：iOS 16.0+，仅 iPhone（TARGETED_DEVICE_FAMILY=1）
+- Bundle ID：com.level.floor.cairn（项目信息.json app.sku）
+- 模拟器：iPhone 16，iOS 27.1（UDID 179EDFC0-DC7B-45C1-BCD1-00E3157E7A34）
+- CocoaPods：1.17.0；AliyunOSSiOS 2.10.22；CryptoSwift 1.8.4（见 Verification/artifacts/Podfile.lock.txt 与 logs/pod-install.log）
+- Debug 构建：xcodebuild -workspace ToolsLihonglinInodp.xcworkspace -scheme ToolsLihonglinInodp -configuration Debug -destination 'platform=iOS Simulator,id=179EDFC0-DC7B-45C1-BCD1-00E3157E7A34' -derivedDataPath ./DerivedData CODE_SIGNING_ALLOWED=NO build
+- Release 构建：同上，-configuration Release
+- 单元/UI 测试：xcodebuild test -workspace ToolsLihonglinInodp.xcworkspace -scheme ToolsLihonglinInodp -destination ... -resultBundlePath Verification/artifacts/UITests-final.xcresult
+- 结果：Debug BUILD SUCCEEDED；Release BUILD SUCCEEDED；9 个单元测试通过；3 个 UI 测试通过（onboarding、statement、主流程）
+- 产物 Info.plist：CFBundleDisplayName=尺界，MinimumOSVersion=16.0，UIDeviceFamily=[1]
+- 扩展校验：extensions=[]，status=passed（Verification/app-extension-validation.json）

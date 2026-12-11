@@ -1,0 +1,12 @@
+时间：2026-12-11T23:58:03+08:00
+请求：GET http://47.237.145.124:9097/v2/rates?base=USD
+*   Trying 47.237.145.124:9097...
+* Connected to 47.237.145.124 (47.237.145.124) port 9097
+> GET /v2/rates?base=USD HTTP/1.1
+> Host: 47.237.145.124:9097
+> User-Agent: curl/8.7.1
+> Accept: */*
+> 
+* Request completely sent off
+* Empty reply from server
+* Closing connection
