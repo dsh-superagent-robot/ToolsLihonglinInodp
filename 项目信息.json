@@ -1,0 +1,54 @@
+{
+  "app": {
+    "ad_position_id_list": [],
+    "app_customer_email": "",
+    "app_id": "6844866257",
+    "app_name": "尺界",
+    "app_name_en": "RulerSpace",
+    "design_md_name": "",
+    "developer": "lihonglin",
+    "family_id": "hong",
+    "ip": "47.237.145.124",
+    "is_test": 1,
+    "is_topon_oversea": 1,
+    "is_upload_to_appstore": 0,
+    "latest_version": "1.0.0 (待同步)",
+    "privacy_url": "https://dailymaster.net/chijie/privacy.html",
+    "requirement_name": "",
+    "requirements_path": "",
+    "sku": "com.level.floor.cairn",
+    "subscription": 1,
+    "subscription_share_group": "group.com.lin.hong",
+    "topon_app_id": "",
+    "topon_app_key": "",
+    "topon_enable": 0,
+    "youmeng_key": "6afabe15863270068ccf6393"
+  },
+  "icon": {
+    "category": "工具,测量仪",
+    "icon_name": "ToolsLihonglinInodp",
+    "icon_url": "http://121.41.113.67:8099/api/static/file/uploaded_icon/94886b1badd8241bfc8fd10f555fc75c_1796983412.jpg"
+  },
+  "subscriptions": [
+    {
+      "subscription_id": 3170,
+      "subscription_name": "Weekly Max",
+      "product_id": "com.level.floor.cairn.week.hong",
+      "price": "7.99",
+      "duration": "THREE_DAYS",
+      "is_onboarding": 0,
+      "is_default": 0,
+      "type": ""
+    },
+    {
+      "subscription_id": 3171,
+      "subscription_name": "Yearly Max",
+      "product_id": "com.level.floor.cairn.year.hong",
+      "price": "39.99",
+      "duration": "",
+      "is_onboarding": 0,
+      "is_default": 0,
+      "type": ""
+    }
+  ]
+}
