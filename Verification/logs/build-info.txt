@@ -10,3 +10,5 @@
 - 结果：Debug BUILD SUCCEEDED；Release BUILD SUCCEEDED；9 个单元测试通过；3 个 UI 测试通过（onboarding、statement、主流程）
 - 产物 Info.plist：CFBundleDisplayName=尺界，MinimumOSVersion=16.0，UIDeviceFamily=[1]
 - 扩展校验：extensions=[]，status=passed（Verification/app-extension-validation.json）
+
+实现提交：f767a6f1735a5c340c4829279d146676fd72eae5

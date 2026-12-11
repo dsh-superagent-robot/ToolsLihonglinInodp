@@ -1,0 +1,223 @@
+{
+  "sourceCommit": "f767a6f1735a5c340c4829279d146676fd72eae5",
+  "verifiedAt": "2026-12-12T00:17:00+08:00",
+  "checks": [
+    {
+      "id": "build-debug",
+      "kind": "build",
+      "requirement": "需求实现可构建（Debug）",
+      "status": "passed",
+      "evidence": ["Verification/logs/build-debug-final.log", "Verification/logs/build-info.txt"]
+    },
+    {
+      "id": "build-release",
+      "kind": "build",
+      "requirement": "需求实现可构建（Release）",
+      "status": "passed",
+      "evidence": ["Verification/logs/build-release.log", "Verification/logs/build-info.txt"]
+    },
+    {
+      "id": "cocoapods-dependencies",
+      "kind": "build",
+      "requirement": "按指定方案安装 AliyunOSSiOS 与 CryptoSwift 依赖",
+      "status": "passed",
+      "evidence": ["Verification/logs/pod-install.log", "Verification/artifacts/Podfile.lock.txt"]
+    },
+    {
+      "id": "unit-tests",
+      "kind": "test",
+      "requirement": "金额、校验、备份、CSV、PDF、周期发票与批量编号规则",
+      "status": "passed",
+      "evidence": ["Verification/logs/uitest-final.log"]
+    },
+    {
+      "id": "ui-tests",
+      "kind": "test",
+      "requirement": "真实入口进入、返回、再次进入、TabBar 隐藏与订阅全屏",
+      "status": "passed",
+      "evidence": ["Verification/logs/uitest-final.log", "Verification/screenshots/01-onboarding-welcome.png", "Verification/screenshots/13-subscription.png"]
+    },
+    {
+      "id": "device-family-extensions",
+      "kind": "build",
+      "requirement": "仅 iPhone（TARGETED_DEVICE_FAMILY=1），不启用 App Extension",
+      "status": "passed",
+      "evidence": ["Verification/app-extension-validation.json", "Verification/logs/build-release.log"]
+    },
+    {
+      "id": "onboarding-route",
+      "kind": "route",
+      "requirement": "首次启动引导 2 页 + 订阅页 1 页，合计不超过 3 页；无登录入口",
+      "entry": "首次启动",
+      "expectedTarget": "引导第 1 页 → 第 2 页 → 订阅页 → 主界面",
+      "observedTarget": "引导第 1 页 → 第 2 页 → 订阅页 → 发票 Tab",
+      "status": "passed",
+      "evidence": ["Verification/screenshots/01-onboarding-welcome.png", "Verification/screenshots/02-onboarding-workflow.png", "Verification/screenshots/03-onboarding-subscription.png", "Verification/screenshots/04-main-invoice-empty.png", "Verification/logs/uitest-final.log"]
+    },
+    {
+      "id": "invoice-editor-route",
+      "kind": "route",
+      "requirement": "发票列表 FAB/列表行进入编辑，编辑页 Edit/Preview/History 三段，单一返回入口且隐藏 TabBar",
+      "entry": "发票列表行（INV0001）",
+      "expectedTarget": "编辑发票页",
+      "observedTarget": "编辑发票页；返回入口计数为 1；TabBar 不可点击；预览进入 PDF",
+      "status": "passed",
+      "evidence": ["Verification/screenshots/05-invoice-list.png", "Verification/screenshots/06-invoice-editor.png", "Verification/screenshots/07-invoice-pdf-preview.png", "Verification/logs/uitest-final.log"]
+    },
+    {
+      "id": "client-statement-route",
+      "kind": "route",
+      "requirement": "客户详情可生成对账单，包含筛选与发票/尚欠两列",
+      "entry": "客户 Tab → 林向晨 → 生成对账单",
+      "expectedTarget": "客户对账单",
+      "observedTarget": "客户对账单工作表（关闭返回客户详情）",
+      "status": "passed",
+      "evidence": ["Verification/screenshots/08-client-list.png", "Verification/screenshots/09-client-detail.png", "Verification/screenshots/09b-client-statement.png", "Verification/logs/uitest-final.log"]
+    },
+    {
+      "id": "subscription-fullscreen",
+      "kind": "route",
+      "requirement": "会员中心进入订阅页全屏展示，提供关闭入口",
+      "entry": "更多 → 会员中心",
+      "expectedTarget": "全屏订阅页",
+      "observedTarget": "全屏订阅页；TabBar 不可点击；关闭后回到更多",
+      "status": "passed",
+      "evidence": ["Verification/screenshots/12-more.png", "Verification/screenshots/13-subscription.png", "Verification/logs/uitest-final.log"]
+    },
+    {
+      "id": "reports-gate",
+      "kind": "route",
+      "requirement": "免费用户打开报表显示会员门槛，可选择订阅或继续免费",
+      "entry": "更多 → 报表",
+      "expectedTarget": "报表会员门槛",
+      "observedTarget": "报表会员门槛；继续免费返回更多",
+      "status": "passed",
+      "evidence": ["Verification/screenshots/14-reports-gate.png", "Verification/logs/uitest-final.log"]
+    },
+    {
+      "id": "ai-reminder-route",
+      "kind": "route",
+      "requirement": "AI 助理准备催款草稿，用户审核后手动发送，不自动发送",
+      "entry": "更多 → AI 助理 → 林向晨逾期发票 → 准备提醒",
+      "expectedTarget": "审核催款提醒页，AI 生成正文",
+      "observedTarget": "审核催款提醒页；真实 AI 返回 95 字正文；状态可发送；发送按钮打开系统邮件",
+      "status": "passed",
+      "evidence": ["Verification/screenshots/15-assistant.png", "Verification/screenshots/15b-reminder-review.png", "Verification/logs/ai-selftest.json", "Verification/logs/uitest-final.log"]
+    },
+    {
+      "id": "support-route",
+      "kind": "route",
+      "requirement": "帮助与支持、FAQ、联系支持与反馈入口",
+      "entry": "更多 → 帮助与支持",
+      "expectedTarget": "帮助与支持页",
+      "observedTarget": "帮助与支持页（FAQ、邮件、反馈、评价）",
+      "status": "passed",
+      "evidence": ["Verification/screenshots/16-support.png", "Verification/logs/uitest-final.log"]
+    },
+    {
+      "id": "settings-tools-route",
+      "kind": "route",
+      "requirement": "费用、周期发票、业务信息、区域、发票设计、备份与恢复入口可达",
+      "entry": "更多列表",
+      "expectedTarget": "各设置/工具页面",
+      "observedTarget": "费用、周期发票、业务信息、区域、发票设计、备份与恢复均可达",
+      "status": "passed",
+      "evidence": ["Verification/screenshots/17-expenses.png", "Verification/screenshots/18-recurring.png", "Verification/screenshots/19-business-details.png", "Verification/screenshots/20-region.png", "Verification/screenshots/21-design.png", "Verification/screenshots/22-backup.png", "Verification/logs/uitest-final.log"]
+    },
+    {
+      "id": "ai-api-integration",
+      "kind": "output",
+      "requirement": "AI 问答接口真实调用、AES-CBC 解密、失败回退固定模板",
+      "status": "passed",
+      "evidence": ["Verification/logs/ai-selftest.json", "Verification/logs/ai-probe.txt", "Verification/screenshots/15b-reminder-review.png"]
+    },
+    {
+      "id": "exchange-rate-integration",
+      "kind": "output",
+      "requirement": "汇率接口真实联动与货币切换",
+      "status": "failed",
+      "reason": "真实服务 http://47.237.145.124:9097/v2/rates?base=USD 返回空响应（NSURLError -1011）；应用显示错误并禁用换算，未使用伪造汇率。",
+      "evidence": ["Verification/logs/rates-probe.txt", "Verification/logs/ai-selftest.json", "Verification/screenshots/20-region.png"]
+    },
+    {
+      "id": "oss-upload",
+      "kind": "output",
+      "requirement": "发票照片经 STS 上传 OSS",
+      "status": "unverified",
+      "reason": "项目未提供 OSS checkKey/Bucket/Endpoint；STS 端点返回签名异常；未硬编码示例凭据。照片保存在本机并显示上传状态。",
+      "evidence": ["Verification/logs/oss-sts-probe.txt", "Verification/logs/pod-install.log", "Verification/screenshots/06-invoice-editor.png"]
+    },
+    {
+      "id": "storekit-purchase",
+      "kind": "output",
+      "requirement": "StoreKit 订阅购买、恢复购买与管理订阅",
+      "status": "unverified",
+      "reason": "App Store Connect 商品与签名环境未提供，模拟器未完成真实支付/恢复闭环；商品 ID 与本地 StoreKit 配置已实现。",
+      "evidence": ["Verification/screenshots/13-subscription.png", "Verification/logs/uitest-final.log"]
+    },
+    {
+      "id": "system-mail-sms-print",
+      "kind": "output",
+      "requirement": "系统邮件/短信/打印投递",
+      "status": "unverified",
+      "reason": "模拟器未配置系统邮件账户，无法完成端到端发送；入口与失败提示已实现。",
+      "evidence": ["Verification/screenshots/06-invoice-editor.png", "Verification/logs/uitest-final.log"]
+    },
+    {
+      "id": "support-chat-removal",
+      "kind": "output",
+      "requirement": "§10.9 服务端客服会话",
+      "status": "failed",
+      "reason": "客服历史/未读接口返回 nginx 404 HTML；已按授权移除服务端聊天，保留 FAQ 与系统邮件。",
+      "evidence": ["Verification/logs/support-probe.txt", "Verification/screenshots/16-support.png"]
+    },
+    {
+      "id": "visual-onboarding",
+      "kind": "visual",
+      "requirement": "引导页区域顺序、字体、颜色与内容可达性",
+      "page": "Onboarding",
+      "state": "3 pages",
+      "status": "unverified",
+      "aspects": {
+        "layout": "unverified",
+        "typography": "unverified",
+        "icons": "unverified",
+        "contentVisibility": "unverified"
+      },
+      "reason": "执行模型不支持图像输入，无法人工查看截图；截图已留存，OCR 仅用于文本检查，不能替代视觉验收。",
+      "evidence": ["Verification/screenshots/01-onboarding-welcome.png", "Verification/screenshots/02-onboarding-workflow.png", "Verification/screenshots/03-onboarding-subscription.png"]
+    },
+    {
+      "id": "visual-invoice",
+      "kind": "visual",
+      "requirement": "发票列表、编辑页、PDF 区域顺序、密度、对齐与 TabBar 安全区",
+      "page": "Invoice",
+      "state": "populated / editor / pdf",
+      "status": "unverified",
+      "aspects": {
+        "layout": "unverified",
+        "typography": "unverified",
+        "icons": "unverified",
+        "contentVisibility": "unverified"
+      },
+      "reason": "执行模型不支持图像输入；截图已留存，未宣称视觉验收通过。",
+      "evidence": ["Verification/screenshots/05-invoice-list.png", "Verification/screenshots/06-invoice-editor.png", "Verification/screenshots/07-invoice-pdf-preview.png"]
+    },
+    {
+      "id": "visual-settings-and-tools",
+      "kind": "visual",
+      "requirement": "更多、订阅、AI、支持、费用、周期发票、业务信息、区域、设计、备份页面的视觉约束",
+      "page": "More / Settings / AI",
+      "state": "populated",
+      "status": "unverified",
+      "aspects": {
+        "layout": "unverified",
+        "typography": "unverified",
+        "icons": "unverified",
+        "contentVisibility": "unverified"
+      },
+      "reason": "执行模型不支持图像输入；截图已留存，视觉核对缺口如实记录。",
+      "evidence": ["Verification/screenshots/12-more.png", "Verification/screenshots/13-subscription.png", "Verification/screenshots/15-assistant.png", "Verification/screenshots/16-support.png", "Verification/screenshots/17-expenses.png", "Verification/screenshots/18-recurring.png", "Verification/screenshots/19-business-details.png", "Verification/screenshots/20-region.png", "Verification/screenshots/21-design.png", "Verification/screenshots/22-backup.png"]
+    }
+  ]
+}
